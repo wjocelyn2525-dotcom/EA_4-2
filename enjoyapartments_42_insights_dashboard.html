@@ -1,0 +1,247 @@
+
+<style>
+.metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 1.5rem; }
+.metric { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 0.85rem 1rem; }
+.metric-label { font-size: 12px; color: var(--color-text-secondary); margin: 0 0 4px; }
+.metric-val { font-size: 22px; font-weight: 500; color: var(--color-text-primary); margin: 0; }
+.metric-sub { font-size: 11px; color: var(--color-text-tertiary); margin: 2px 0 0; }
+.section-title { font-size: 13px; font-weight: 500; color: var(--color-text-secondary); text-transform: none; letter-spacing: 0; margin: 1.5rem 0 0.75rem; }
+.badge { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: var(--border-radius-md); font-weight: 500; }
+.badge-danger { background: #FCEBEB; color: #A32D2D; }
+.badge-success { background: #EAF3DE; color: #3B6D11; }
+.badge-warn { background: #FAEEDA; color: #854F0B; }
+.badge-info { background: #E6F1FB; color: #185FA5; }
+.listing-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem 1.25rem; margin-bottom: 10px; }
+.listing-title { font-size: 14px; font-weight: 500; color: var(--color-text-primary); margin: 0 0 6px; }
+.listing-row { display: flex; flex-wrap: wrap; gap: 8px; font-size: 12px; color: var(--color-text-secondary); align-items: center; }
+.chart-wrap { position: relative; width: 100%; }
+.legend { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 8px; font-size: 12px; color: var(--color-text-secondary); }
+.legend span { display: flex; align-items: center; gap: 5px; }
+.legend-dot { width: 10px; height: 10px; border-radius: 2px; }
+.insight-box { border-left: 3px solid; padding: 0.6rem 1rem; border-radius: 0; margin-bottom: 8px; font-size: 13px; color: var(--color-text-primary); }
+.insight-green { border-color: #639922; background: #EAF3DE; }
+.insight-amber { border-color: #BA7517; background: #FAEEDA; }
+.insight-red { border-color: #A32D2D; background: #FCEBEB; }
+</style>
+
+<div style="padding: 1rem 0;">
+  <h2 style="sr-only">EnjoyApartments 4-bed/2-bath competitive insights dashboard</h2>
+
+  <p class="section-title">Overview — 2 EnjoyApartments listings vs 23 competitors</p>
+  <div class="metric-grid">
+    <div class="metric">
+      <p class="metric-label">EA avg nightly price</p>
+      <p class="metric-val">€95.50</p>
+      <p class="metric-sub">Jonqueres €82 · Nordic €109</p>
+    </div>
+    <div class="metric">
+      <p class="metric-label">Market avg (all platforms)</p>
+      <p class="metric-val">€159.48</p>
+      <p class="metric-sub">Airbnb €124 · Vrbo €199 · Booking €172</p>
+    </div>
+    <div class="metric">
+      <p class="metric-label">EA price discount vs market</p>
+      <p class="metric-val">–40%</p>
+      <p class="metric-sub">Jonqueres –49% · Nordic –32%</p>
+    </div>
+    <div class="metric">
+      <p class="metric-label">EA avg photos per listing</p>
+      <p class="metric-val">22</p>
+      <p class="metric-sub">Competitors avg 33 photos</p>
+    </div>
+    <div class="metric">
+      <p class="metric-label">EA min. stay</p>
+      <p class="metric-val">32 nights</p>
+      <p class="metric-sub">Market avg 23.8 nights</p>
+    </div>
+    <div class="metric">
+      <p class="metric-label">EA review scores</p>
+      <p class="metric-val">N/A</p>
+      <p class="metric-sub">No public reviews listed</p>
+    </div>
+  </div>
+
+  <p class="section-title">Nightly price by platform</p>
+  <div class="legend">
+    <span><span class="legend-dot" style="background:#3266ad"></span>EnjoyApartments</span>
+    <span><span class="legend-dot" style="background:#D85A30"></span>Airbnb</span>
+    <span><span class="legend-dot" style="background:#639922"></span>Vrbo</span>
+    <span><span class="legend-dot" style="background:#7F77DD"></span>Booking.com</span>
+  </div>
+  <div class="chart-wrap" style="height: 300px;">
+    <canvas id="priceChart" role="img" aria-label="Bar chart comparing nightly prices. EnjoyApartments: €82 and €109. Airbnb range €95–€177. Vrbo range €127–€406. Booking €159–€187.">EnjoyApartments listings at €82 and €109 are considerably below market pricing across all platforms.</canvas>
+  </div>
+
+  <p class="section-title">Review score comparison (out of 10)</p>
+  <div class="legend">
+    <span><span class="legend-dot" style="background:#D85A30"></span>Airbnb avg 4.87</span>
+    <span><span class="legend-dot" style="background:#639922"></span>Vrbo avg 9.51</span>
+    <span><span class="legend-dot" style="background:#7F77DD"></span>Booking avg 6.90</span>
+    <span><span class="legend-dot" style="background:#888780"></span>EnjoyApartments — no scores</span>
+  </div>
+  <div class="chart-wrap" style="height: 220px;">
+    <canvas id="reviewChart" role="img" aria-label="Bar chart of average review scores per platform. Vrbo 9.51, Booking 6.90, Airbnb 4.87, EnjoyApartments no data.">Vrbo leads with an average review score of 9.51/10 while EnjoyApartments has no public review data.</canvas>
+  </div>
+
+  <p class="section-title">Photo count — EnjoyApartments vs competitors</p>
+  <div class="chart-wrap" style="height: 220px;">
+    <canvas id="photoChart" role="img" aria-label="Horizontal bar chart showing photo counts per listing. EnjoyApartments listings have 21 and 23 photos while competitors average 33.">EnjoyApartments listings have fewer photos than most competitors.</canvas>
+  </div>
+
+  <p class="section-title">EnjoyApartments listing profiles</p>
+  <div class="listing-card">
+    <p class="listing-title">Jonqueres Large 4br Apartment — Pza Urquinaona</p>
+    <div class="listing-row">
+      <span class="badge badge-info">€82/night</span>
+      <span class="badge badge-warn">32-night min stay</span>
+      <span>4 guests · 120 m²</span>
+      <span>21 photos</span>
+      <span>No review score</span>
+    </div>
+    <p style="font-size:12px; color: var(--color-text-secondary); margin: 8px 0 0;">Services: Free cancellation · Instant confirmation · Luggage storage · 24/7 support</p>
+  </div>
+  <div class="listing-card">
+    <p class="listing-title">Nordic — minimum 32 nights stays</p>
+    <div class="listing-row">
+      <span class="badge badge-info">€109/night</span>
+      <span class="badge badge-warn">32-night min stay</span>
+      <span>5 guests · 90 m²</span>
+      <span>23 photos</span>
+      <span>No review score</span>
+    </div>
+    <p style="font-size:12px; color: var(--color-text-secondary); margin: 8px 0 0;">Services: Free cancellation · Instant confirmation only</p>
+  </div>
+
+  <p class="section-title">Key insights</p>
+  <div class="insight-box insight-green">
+    <strong>Competitive pricing strength.</strong> Both EA listings are priced 32–49% below the overall market average of €159.48/night, making them highly attractive for long-stay, budget-conscious guests.
+  </div>
+  <div class="insight-box insight-green">
+    <strong>Large apartment advantage.</strong> Jonqueres at 120 m² and Nordic at 90 m² match or exceed comparably-priced competitors — offering a strong size-to-price ratio.
+  </div>
+  <div class="insight-box insight-amber">
+    <strong>Photo gap.</strong> EA listings average 22 photos vs the competitor average of 33. Vrbo's top listings (up to 44 photos) and Airbnb leaders (40–41 photos) likely get higher click-through. Adding 15–20 more photos per listing is a quick win.
+  </div>
+  <div class="insight-box insight-amber">
+    <strong>Minimum stay is above market.</strong> EA's 32-night minimum is ~34% longer than the competitor average of ~24 nights. Lowering to 28 nights could widen the addressable guest pool without cannibalising long-stay bookings.
+  </div>
+  <div class="insight-box insight-red">
+    <strong>No review scores visible.</strong> All 23 competitor listings have public review scores. Vrbo listings average 9.51/10 with up to 114 reviews. The absence of scores on EA listings is a significant trust gap — activating reviews or collecting direct testimonials is critical for conversion.
+  </div>
+  <div class="insight-box insight-amber">
+    <strong>Nordic's service offering is thinner.</strong> Unlike Jonqueres (which offers luggage storage + 24/7 support), Nordic only lists free cancellation and instant confirmation — aligning it more with a self-managed listing than a managed-apartment product.
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const EA_COLOR = '#3266ad';
+const AB_COLOR = '#D85A30';
+const VB_COLOR = '#639922';
+const BK_COLOR = '#7F77DD';
+const GRAY = '#888780';
+
+new Chart(document.getElementById('priceChart'), {
+  type: 'bar',
+  data: {
+    labels: [
+      'Jonqueres (EA)','Nordic (EA)',
+      'Ground fl. Sagrada Fam.','4br apt (host)','Quiet family apt','Spacious renovated','Student apt','4br apt Airbnb','Charming 4br','110sqm Gothic','Apt Sagrada Fam.','Views Bcn',
+      'Terrassa Parking','Grande II','53PRO Huge flat','Apt 8 Gracia','31ARA Gothic','Penthouse ZonaAlta','My Space Pool','Gothic Pool',
+      'Good-Apts Bcn','4br Apt (Bk1)','4br Apt (Bk2)'
+    ],
+    datasets: [{
+      label: 'Nightly price (EUR)',
+      data: [
+        82, 109,
+        95.59, 101.58, 105.38, 120.58, 112.87, 112.87, 131.81, 124.25, 140.90, 177.34,
+        127, 154, 144, 171, 192, 222, 174, 196.56,
+        169.18, 159.42, 186.89
+      ],
+      backgroundColor: [
+        EA_COLOR, EA_COLOR,
+        AB_COLOR, AB_COLOR, AB_COLOR, AB_COLOR, AB_COLOR, AB_COLOR, AB_COLOR, AB_COLOR, AB_COLOR, AB_COLOR,
+        VB_COLOR, VB_COLOR, VB_COLOR, VB_COLOR, VB_COLOR, VB_COLOR, VB_COLOR, VB_COLOR,
+        BK_COLOR, BK_COLOR, BK_COLOR
+      ],
+      borderRadius: 3
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: ctx => '€' + ctx.parsed.y.toFixed(0) } }
+    },
+    scales: {
+      x: { ticks: { display: false }, grid: { display: false } },
+      y: {
+        ticks: { callback: v => '€' + v },
+        grid: { color: 'rgba(128,128,128,0.1)' }
+      }
+    }
+  }
+});
+
+new Chart(document.getElementById('reviewChart'), {
+  type: 'bar',
+  data: {
+    labels: ['EnjoyApartments', 'Airbnb', 'Booking.com', 'Vrbo'],
+    datasets: [{
+      label: 'Avg review score (/10)',
+      data: [null, 4.87, 6.90, 9.51],
+      backgroundColor: [GRAY, AB_COLOR, BK_COLOR, VB_COLOR],
+      borderRadius: 3
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      y: {
+        min: 0, max: 10,
+        ticks: { callback: v => v + '/10' },
+        grid: { color: 'rgba(128,128,128,0.1)' }
+      },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+const photoLabels = [
+  'Jonqueres (EA)','Nordic (EA)',
+  'Spacious Ren.','Sagrada Fam.','4br host','Quiet Fam.','Student','Patio Gracia','Sagrada B1','Gothic 110m','Palau Musica','Views Bcn','4br Airbnb',
+  'Terrassa','Grande II','Gothic 3B','Huge Flat','Penthouse','8 Gracia','My Space Pool','Gothic Pool',
+  'Good-Apts','4br Bk1-2'
+];
+const photoCounts = [21,23, 5,21,41,40,27,30,17,30,34,29,39, 24,15,29,27,44,36,23,41, 84,53];
+const photoColors = [
+  EA_COLOR, EA_COLOR,
+  AB_COLOR,AB_COLOR,AB_COLOR,AB_COLOR,AB_COLOR,AB_COLOR,AB_COLOR,AB_COLOR,AB_COLOR,AB_COLOR,AB_COLOR,
+  VB_COLOR,VB_COLOR,VB_COLOR,VB_COLOR,VB_COLOR,VB_COLOR,VB_COLOR,VB_COLOR,
+  BK_COLOR,BK_COLOR
+];
+new Chart(document.getElementById('photoChart'), {
+  type: 'bar',
+  data: {
+    labels: photoLabels,
+    datasets: [{
+      label: 'Photo count',
+      data: photoCounts,
+      backgroundColor: photoColors,
+      borderRadius: 3
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { ticks: { display: false }, grid: { display: false } },
+      y: { grid: { color: 'rgba(128,128,128,0.1)' } }
+    }
+  }
+});
+</script>
